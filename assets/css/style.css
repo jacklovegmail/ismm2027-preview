@@ -55,10 +55,10 @@ button, input, textarea { font-family: inherit; }
 .hero-carousel { position: absolute; left: 72px; right: 72px; top: 340px; height: 324px; }
 .hero-carousel .viewport { position: relative; height: 100%; overflow: hidden; }
 .hero-carousel .track { display: flex; height: 100%; transition: transform 0.6s ease; }
-.hero-carousel .slide { flex: 0 0 calc(100% / 3); height: 100%; display: flex; align-items: flex-end; justify-content: center; }
-.hero-carousel .card { display: block; width: 90%; height: 298px; padding: 10px 10px 0; background: rgba(255, 255, 255, 0.33); border-radius: 30px 30px 0 0; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.19); transition: transform 0.3s; }
-.hero-carousel .card:hover { transform: translateY(-6px); }
-.hero-carousel .card .img { width: 100%; height: 100%; }
+.hero-carousel .slide { flex: 0 0 calc(100% / 3); height: 100%; display: flex; align-items: center; justify-content: center; }
+.hero-carousel .card { display: block; width: 90%; aspect-ratio: 3 / 2; padding: 0; border: 3px solid rgba(255, 255, 255, 0.85); border-radius: 16px; overflow: hidden; background: rgba(255, 255, 255, 0.15); box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4); transition: transform 0.3s, box-shadow 0.3s; }
+.hero-carousel .card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5); }
+.hero-carousel .card .img { width: 100%; height: 100%; border-radius: 13px; }
 .hero-carousel .nav-btn { position: absolute; top: 136px; width: 60px; height: 60px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.27) center / 30px 30px no-repeat; box-shadow: 0 0 15px rgba(0, 0, 0, 0.13); cursor: pointer; z-index: 2; }
 .hero-carousel .nav-btn.prev { left: 15px; background-image: url(../img/icons/arrow-prev.svg); }
 .hero-carousel .nav-btn.next { right: 15px; background-image: url(../img/icons/arrow-next.svg); }
@@ -328,22 +328,23 @@ button, input, textarea { font-family: inherit; }
   .sec-head h2 { font-size: 26px; }
   .sec-head .sub, .committee .sub-title { font-size: 18px; }
 
-  .hero { height: 812px; }
+  .hero { height: 850px; }
   .hero__brand { height: auto; padding-top: 45px; }
   .hero__brand .logo { width: 50px; height: 50px; }
   .hero__brand p { font-size: 34px; }
   .hero__title { font-size: 22px; margin-top: 18px; }
   .hero__date { font-size: 15px; margin-top: 12px; }
-  .hero-carousel { left: 0; right: 0; top: 296px; height: 180px; }
+  .hero-carousel { left: 0; right: 0; top: 296px; height: 232px; }
   .hero-carousel .slide { flex-basis: 90%; }
-  .hero-carousel .card { height: 180px; width: 96%; }
-  .hero-carousel .nav-btn { top: 64px; width: 50px; height: 50px; background-size: 24px; }
+  .hero-carousel .card { width: 94%; border-radius: 14px; }
+  .hero-carousel .card .img { border-radius: 11px; }
+  .hero-carousel .nav-btn { top: 91px; width: 44px; height: 44px; background-size: 22px; }
   .hero-carousel .nav-btn.prev { left: 5px; } .hero-carousel .nav-btn.next { right: 5px; }
-  .hero__line { top: 476px; }
-  .hero__circles { left: 12px; right: 12px; top: 492px; grid-template-columns: repeat(3, 1fr); }
+  .hero__line { top: 544px; }
+  .hero__circles { left: 12px; right: 12px; top: 552px; grid-template-columns: repeat(3, 1fr); }
   .hero__circles .item { padding: 10px 6px; }
   .hero__circles .img { width: 96px; height: 96px; border-width: 3px; }
-  .hero__down { top: 768px; }
+  .hero__down { top: 818px; }
 
   .site-nav { height: 55px; }
   .site-nav .brand { width: 55px; height: 55px; }
