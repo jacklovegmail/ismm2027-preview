@@ -3,7 +3,7 @@
    - WEB3FORMS_KEY：在 Web3Forms 用收件邮箱申请的 Access Key，填在下面引号里；
      留言会即时发到申请时填写的邮箱，直接点“回复”即可回复访客。
    - 没填密钥时：点击 Submit 会打开访客自己的邮件程序，发送到 FORM_MAILTO（兜底方案）。 */
-var WEB3FORMS_KEY = '';
+var WEB3FORMS_KEY = '6bd7ba59-479f-42a6-97a2-071305519868';
 var FORM_MAILTO = 'zhenyd@stonevision.com.sg';
 
 (function () {
