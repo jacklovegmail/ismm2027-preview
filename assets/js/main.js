@@ -131,6 +131,8 @@ var FORM_MAILTO = 'zhenyd@stonevision.com.sg';
   /* ---------- 留言表单 ---------- */
   safe(function () {
   var form = document.getElementById('msgForm');
+  // 邮件标题里的会议名：表单上写 data-site="..."（2024 页面用），不写则为 ISMM 2027
+  var SITE_TAG = (form && form.getAttribute('data-site')) || 'ISMM 2027';
   var toast = document.getElementById('toast');
   function showToast(msg) {
     if (!toast) { alert(msg); return; }
@@ -161,8 +163,8 @@ var FORM_MAILTO = 'zhenyd@stonevision.com.sg';
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
             access_key: WEB3FORMS_KEY,
-            subject: 'ISMM 2027 网站留言 / New message from ' + d.name,
-            from_name: 'ISMM 2027 Website',
+            subject: SITE_TAG + ' 网站留言 / New message from ' + d.name,
+            from_name: SITE_TAG + ' Website',
             name: d.name,
             email: d.email,
             company: d.company,
@@ -177,7 +179,7 @@ var FORM_MAILTO = 'zhenyd@stonevision.com.sg';
         }).then(function () { btn.disabled = false; btn.textContent = label; });
       } else {
         var body = 'Name: ' + d.name + '\nEmail: ' + d.email + '\nCorporate name: ' + d.company + '\n\n' + d.message;
-        location.href = 'mailto:' + FORM_MAILTO + '?subject=' + encodeURIComponent('ISMM 2027 Message from ' + d.name) + '&body=' + encodeURIComponent(body);
+        location.href = 'mailto:' + FORM_MAILTO + '?subject=' + encodeURIComponent(SITE_TAG + ' Message from ' + d.name) + '&body=' + encodeURIComponent(body);
       }
     });
   }
