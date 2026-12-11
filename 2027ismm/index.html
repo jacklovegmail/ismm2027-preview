@@ -524,7 +524,7 @@
 <section class="section message" id="Message">
   <div class="container">
     <div class="sec-head sec-head--light"><h2>Leave us a message</h2><span class="chev"></span></div>
-    <!-- 表单提交：见 assets/js/main.js 顶部的 FORM_ENDPOINT / FORM_MAILTO 设置 -->
+    <!-- 表单提交：见 assets/js/main.js 顶部的 WEB3FORMS_KEY 设置 -->
     <form class="msg-form" id="msgForm" novalidate>
       <div class="row">
         <input type="text" name="name" placeholder="Name*" required>
@@ -532,6 +532,7 @@
       </div>
       <div class="row"><input type="text" name="company" placeholder="Corporate name"></div>
       <textarea name="message" placeholder="Cooperation intention …"></textarea>
+      <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="submit" type="submit">Submit</button>
     </form>
   </div>

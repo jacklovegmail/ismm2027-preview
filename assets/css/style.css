@@ -385,3 +385,6 @@ button, input, textarea { font-family: inherit; }
   .msg-form { padding: 25px 15px; }
   .msg-form .row { flex-direction: column; gap: 15px; }
 }
+
+/* 留言表单的防垃圾隐藏字段 */
+.msg-form .botcheck { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }

@@ -1,10 +1,9 @@
-/* ISMM 2027 — 页面交互（无依赖，原生 JS） */
-
 /* ---------- 留言表单设置 ----------
-   原站留言由建站平台后台接收。静态网站本身无法收信，二选一：
-   1) FORM_ENDPOINT：填第三方表单服务地址（如 Formspree：https://formspree.io/f/xxxxxx），留言会发到你的邮箱；
-   2) 留空时：点击 Submit 会打开访客自己的邮件程序，发送到 FORM_MAILTO。 */
-var FORM_ENDPOINT = '';
+   留言通过 Web3Forms（https://web3forms.com）免费转发到邮箱：
+   - WEB3FORMS_KEY：在 Web3Forms 用收件邮箱申请的 Access Key，填在下面引号里；
+     留言会即时发到申请时填写的邮箱，直接点“回复”即可回复访客。
+   - 没填密钥时：点击 Submit 会打开访客自己的邮件程序，发送到 FORM_MAILTO（兜底方案）。 */
+var WEB3FORMS_KEY = '';
 var FORM_MAILTO = 'zhenyd@stonevision.com.sg';
 
 (function () {
@@ -136,20 +135,31 @@ var FORM_MAILTO = 'zhenyd@stonevision.com.sg';
       if (!d.name) { showToast('Please enter your name.'); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { showToast('Please enter a valid email address.'); return; }
 
-      if (FORM_ENDPOINT) {
+      if (form.botcheck && form.botcheck.checked) return; // 机器人陷阱字段被勾选，直接忽略
+
+      if (WEB3FORMS_KEY) {
         var btn = form.querySelector('.submit');
-        btn.disabled = true;
-        fetch(FORM_ENDPOINT, {
+        var label = btn.textContent;
+        btn.disabled = true; btn.textContent = 'Sending…';
+        fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(d)
-        }).then(function (r) {
-          if (!r.ok) throw new Error(r.status);
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject: 'ISMM 2027 网站留言 / New message from ' + d.name,
+            from_name: 'ISMM 2027 Website',
+            name: d.name,
+            email: d.email,
+            company: d.company,
+            message: d.message
+          })
+        }).then(function (r) { return r.json(); }).then(function (res) {
+          if (!res.success) throw new Error(res.message);
           form.reset();
-          showToast('Submitted successfully. Thank you!');
+          showToast('Submitted successfully. Thank you! We will get back to you soon.');
         }).catch(function () {
-          showToast('Submission failed, please try again later.');
-        }).then(function () { btn.disabled = false; });
+          showToast('Submission failed, please try again later or email us at ' + FORM_MAILTO + '.');
+        }).then(function () { btn.disabled = false; btn.textContent = label; });
       } else {
         var body = 'Name: ' + d.name + '\nEmail: ' + d.email + '\nCorporate name: ' + d.company + '\n\n' + d.message;
         location.href = 'mailto:' + FORM_MAILTO + '?subject=' + encodeURIComponent('ISMM 2027 Message from ' + d.name) + '&body=' + encodeURIComponent(body);
