@@ -9,6 +9,15 @@ var FORM_MAILTO = 'zhenyd@stonevision.com.sg';
 (function () {
   'use strict';
 
+  // 每个功能单独运行：一个出错不影响其他功能（尤其是留言表单）
+  function safe(fn) { try { fn(); } catch (err) { if (window.console) console.error(err); } }
+
+  // 按锚点（#xxx）安全地找到页面元素；网址里的无效锚点直接忽略，不会报错
+  function byHash(h) {
+    if (!h || h.length < 2 || h.charAt(0) !== '#') return null;
+    try { return document.getElementById(decodeURIComponent(h.slice(1))); } catch (err) { return null; }
+  }
+
   /* ---------- 通用轮播 ---------- */
   function initCarousel(root) {
     var track = root.querySelector('.track');
@@ -57,9 +66,10 @@ var FORM_MAILTO = 'zhenyd@stonevision.com.sg';
     window.addEventListener('resize', function () { go(Math.min(index, pages() - 1)); });
     go(0); start();
   }
-  [].forEach.call(document.querySelectorAll('[data-carousel]'), initCarousel);
+  [].forEach.call(document.querySelectorAll('[data-carousel]'), function (el) { safe(function () { initCarousel(el); }); });
 
   /* ---------- 导航：手机菜单 + 当前版块高亮 ---------- */
+  safe(function () {
   var nav = document.getElementById('nav');
   if (nav) {
     var burger = nav.querySelector('.burger');
@@ -67,7 +77,7 @@ var FORM_MAILTO = 'zhenyd@stonevision.com.sg';
     if (burger) burger.addEventListener('click', function () { nav.classList.toggle('open'); });
     links.forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); }); });
 
-    var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+    var targets = links.map(function (a) { return byHash(a.getAttribute('href')); });
     function spy() {
       var y = window.scrollY + nav.offsetHeight + 2;
       var cur = -1;
@@ -84,8 +94,7 @@ var FORM_MAILTO = 'zhenyd@stonevision.com.sg';
       var a = e.target.closest('a[href^="#"]');
       if (!a) return;
       var id = a.getAttribute('href');
-      if (id.length < 2) return;
-      var t = document.querySelector(id);
+      var t = byHash(id);
       if (!t) return;
       e.preventDefault();
       var top = id === '#Header' ? 0 : t.getBoundingClientRect().top + window.scrollY - nav.offsetHeight + 1;
@@ -93,16 +102,20 @@ var FORM_MAILTO = 'zhenyd@stonevision.com.sg';
       history.replaceState(null, '', id);
     });
     // 带锚点直接打开（深度链接，如 /2027ismm#Committee）
-    if (location.hash && document.querySelector(location.hash)) {
+    var hashTarget = byHash(location.hash);
+    if (hashTarget) {
       window.addEventListener('load', function () {
-        var t = document.querySelector(location.hash);
-        var top = location.hash === '#Header' ? 0 : t.getBoundingClientRect().top + window.scrollY - nav.offsetHeight + 1;
+        var t = hashTarget;
+        var top = t.id === 'Header' ? 0 : t.getBoundingClientRect().top + window.scrollY - nav.offsetHeight + 1;
         window.scrollTo({ top: top, behavior: 'instant' });
+        spy();
       });
     }
   }
+  });
 
   /* ---------- 赞助招募：折叠面板 ---------- */
+  safe(function () {
   [].forEach.call(document.querySelectorAll('.acc-head'), function (h) {
     h.addEventListener('click', function (e) {
       e.preventDefault(); e.stopPropagation();
@@ -113,8 +126,10 @@ var FORM_MAILTO = 'zhenyd@stonevision.com.sg';
       item.classList.toggle('closed');
     });
   });
+  });
 
   /* ---------- 留言表单 ---------- */
+  safe(function () {
   var form = document.getElementById('msgForm');
   var toast = document.getElementById('toast');
   function showToast(msg) {
@@ -166,4 +181,5 @@ var FORM_MAILTO = 'zhenyd@stonevision.com.sg';
       }
     });
   }
+  });
 })();
