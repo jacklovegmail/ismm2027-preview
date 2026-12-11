@@ -18,6 +18,7 @@ var FORM_MAILTO = 'zhenyd@stonevision.com.sg';
     var interval = parseInt(root.getAttribute('data-interval') || '3000', 10);
     var dotsBox = root.hasAttribute('data-dots') ? root.parentNode.querySelector('.dots') : null;
     var index = 0, timer = null;
+    var prev = root.querySelector('.prev'), next = root.querySelector('.next');
 
     function perView() {
       var mobile = window.matchMedia('(max-width: 767px)').matches;
@@ -33,6 +34,8 @@ var FORM_MAILTO = 'zhenyd@stonevision.com.sg';
       var offset = slides[Math.max(first, 0)].offsetLeft - slides[0].offsetLeft;
       track.style.transform = 'translateX(' + (-offset) + 'px)';
       if (dotsBox) [].forEach.call(dotsBox.children, function (d, k) { d.classList.toggle('on', k === index); });
+      // 一屏就能放下全部图片时，隐藏左右箭头
+      [prev, next].forEach(function (b) { if (b) b.style.display = n > 1 ? '' : 'none'; });
     }
     function start() { stop(); timer = setInterval(function () { go(index + 1); }, interval); }
     function stop() { if (timer) clearInterval(timer); timer = null; }
@@ -48,7 +51,6 @@ var FORM_MAILTO = 'zhenyd@stonevision.com.sg';
         })(k);
       }
     }
-    var prev = root.querySelector('.prev'), next = root.querySelector('.next');
     if (prev) prev.addEventListener('click', function () { go(index - 1); start(); });
     if (next) next.addEventListener('click', function () { go(index + 1); start(); });
     root.addEventListener('mouseenter', stop);
