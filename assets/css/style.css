@@ -340,7 +340,9 @@ button, input, textarea { font-family: inherit; }
   .hero-carousel .nav-btn { top: 64px; width: 50px; height: 50px; background-size: 24px; }
   .hero-carousel .nav-btn.prev { left: 5px; } .hero-carousel .nav-btn.next { right: 5px; }
   .hero__line { top: 476px; }
-  .hero__circles { display: none; }
+  .hero__circles { left: 12px; right: 12px; top: 492px; grid-template-columns: repeat(3, 1fr); }
+  .hero__circles .item { padding: 10px 6px; }
+  .hero__circles .img { width: 96px; height: 96px; border-width: 3px; }
   .hero__down { top: 768px; }
 
   .site-nav { height: 55px; }
