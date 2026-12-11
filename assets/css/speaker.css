@@ -1,0 +1,41 @@
+/* 嘉宾详情页样式 —— 与原站 /2027ism/xxx 页面一致
+   页面底色 #eeeeff，上下留白 60px，中间 1000px 白色卡片 */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #fff; font-family: 微软雅黑, tahoma, arial, "Hiragino Sans GB", 宋体, sans-serif; font-size: 14px; color: #000; }
+.page { background: rgb(238, 238, 255); padding: 60px 1rem; min-height: 100vh; }
+.cv-container { max-width: 1000px; width: 100%; margin: 0 auto; background: #fff; border-radius: 24px; padding: 2.5rem 2.8rem; line-height: 1.15; }
+
+h1 { font-size: 2.4rem; font-weight: 600; letter-spacing: -0.02em; color: #0b2b4a; margin-bottom: 0.5rem; border-left: 8px solid #2b6f9c; padding-left: 1.2rem; }
+h2 { font-size: 1.5rem; font-weight: 600; color: #1a4b6d; margin-top: 2rem; margin-bottom: 0.8rem; border-bottom: 2px solid #e2e9f0; padding-bottom: 0.4rem; }
+h3 { font-size: 1.2rem; font-weight: 600; color: #1f4e72; margin-top: 1.2rem; margin-bottom: 0.4rem; }
+
+.contact-info { display: flex; flex-wrap: wrap; gap: 0.8rem 2rem; padding: 1rem 1.6rem; border-radius: 40px; margin: 1.2rem 0 1.6rem 0; font-size: 0.98rem; color: #1e3b55; border: 1px solid #dae2ea; }
+.contact-info span { display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+.contact-info i { font-style: normal; font-weight: 500; color: #2b6f9c; white-space: nowrap; }
+
+p { margin-bottom: 1rem; text-align: left; line-height: 1.9; }
+ul, ol { padding-left: 1.8rem; margin-bottom: 1.2rem; line-height: 1.8; }
+li { margin-bottom: 0.5rem; text-align: left; }
+
+.pub-list { list-style: none; padding-left: 0; counter-reset: pub-counter; }
+.pub-list li { position: relative; padding-left: 2.2rem; margin-bottom: 1rem; font-size: 0.98rem; line-height: 1.8; counter-increment: pub-counter; }
+.pub-list li::before { content: counter(pub-counter) "."; position: absolute; left: 0; font-weight: 600; color: #2b6f9c; }
+.pub-list i { font-style: italic; }
+
+sup, sub { font-size: 0.75em; line-height: 0; }
+hr { border: none; border-top: 1px solid #dae2ea; margin: 1.5rem 0; }
+
+@media (max-width: 700px) {
+  .page { padding: 1rem 0.5rem; }
+  .cv-container { padding: 1.6rem 1.2rem; border-radius: 16px; }
+  h1 { font-size: 1.9rem; padding-left: 0.8rem; border-left-width: 6px; }
+  h2 { font-size: 1.3rem; }
+  .contact-info { flex-direction: column; gap: 0.5rem; padding: 0.8rem 1.2rem; border-radius: 20px; }
+  .contact-info span { white-space: normal; word-break: break-word; }
+  .pub-list li { padding-left: 1.8rem; font-size: 0.92rem; }
+}
+@media (max-width: 450px) {
+  .cv-container { padding: 1.2rem 0.9rem; }
+  h1 { font-size: 1.6rem; }
+  .pub-list li { font-size: 0.88rem; padding-left: 1.5rem; }
+}
