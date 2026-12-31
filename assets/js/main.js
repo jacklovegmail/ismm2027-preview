@@ -131,8 +131,8 @@ var FORM_MAILTO = 'zhenyd@stonevision.com.sg';
   /* ---------- 留言表单 ---------- */
   safe(function () {
   var form = document.getElementById('msgForm');
-  // 邮件标题里的会议名：表单上写 data-site="..."（2024 页面用），不写则为 ISMM 2027
-  var SITE_TAG = (form && form.getAttribute('data-site')) || 'ISMM 2027';
+  // 邮件标题里的会议名：表单上写 data-site="..."（2024 页面用），不写则为 ISMH 2027
+  var SITE_TAG = (form && form.getAttribute('data-site')) || 'ISMH 2027';
   var toast = document.getElementById('toast');
   function showToast(msg) {
     if (!toast) { alert(msg); return; }
